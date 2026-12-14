@@ -248,9 +248,51 @@ footer a{color:var(--muted);padding:6px 0;display:inline-block;text-decoration:n
 footer a:hover{color:var(--accent-ink)}
 @media(max-width:760px){.contact{padding:32px 24px}section{padding-top:56px}}
 @media print{header,.work-tools,#themeBtn{display:none}body{background:#fff;color:#000}.reveal{opacity:1;transform:none}}
+
+/* --- Dynamic polish (2026-12-14) --- */
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:80;transform-origin:0 50%;transform:scaleX(0);
+  background:linear-gradient(90deg,var(--accent),var(--accent-ink));pointer-events:none}
+.hero::after{content:"";position:absolute;inset:-40px -10% auto auto;width:640px;height:640px;max-width:90vw;border-radius:50%;
+  pointer-events:none;filter:blur(10px);opacity:.55;
+  background:radial-gradient(circle at 35% 35%,var(--accent-glow),transparent 62%),
+             radial-gradient(circle at 70% 70%,var(--accent-soft),transparent 60%);
+  animation:aurora 14s ease-in-out infinite alternate}
+@keyframes aurora{from{transform:translate(0,0) scale(1)}to{transform:translate(-70px,46px) scale(1.14)}}
+.rotator{display:inline-block;min-width:1ch;transition:opacity .32s ease,transform .32s ease}
+.rotator.swap{opacity:0;transform:translateY(6px)}
+.stat,.principle,.case,.skill-row,.card{position:relative;overflow:hidden}
+.stat::before,.principle::before,.case::before,.skill-row::before,.card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s ease;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),var(--accent-soft),transparent 65%)}
+.stat:hover::before,.principle:hover::before,.case:hover::before,.skill-row:hover::before,.card:hover::before{opacity:1}
+.stat>*,.principle>*,.case>*,.skill-row>*,.card>*{position:relative}
+.btn{will-change:transform}
+details.deep summary{min-height:44px;display:flex;align-items:center}
+.work-tools button{min-height:44px}
+#themeBtn{width:44px;height:44px}
+.mobile-cta{display:none}
+@media(max-width:760px){
+  .nav nav a{min-height:44px;padding:9px 7px}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  .mobile-cta{display:flex;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:60;
+    gap:8px;padding:8px;border-radius:16px;background:var(--nav);border:1px solid var(--line);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--shadow);
+    transform:translateY(140%);transition:transform .4s cubic-bezier(.22,1,.36,1)}
+  .mobile-cta.show{transform:none}
+  .mobile-cta a,.mobile-cta button{flex:1;min-height:48px;display:inline-flex;align-items:center;justify-content:center;
+    border-radius:11px;border:1px solid var(--line);background:transparent;color:var(--ink);
+    font:700 .9rem "Manrope",sans-serif;text-decoration:none;cursor:pointer}
+  .mobile-cta .primary{background:var(--accent);border-color:var(--accent);color:var(--accent-deep)}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero::after{animation:none}
+  .mobile-cta{transition:none}
+}
+@media print{#progress,.mobile-cta{display:none!important}}
 </style>
 </head>
 <body>
+<div id="progress" aria-hidden="true"></div>
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top">Muzaffarhusain Turak<span>.</span></a>
@@ -266,13 +308,11 @@ footer a:hover{color:var(--accent-ink)}
 
   <!-- HERO -->
   <div class="hero">
-    <p class="eyebrow">Full-stack software engineer · New Jersey area</p>
+    <p class="eyebrow"><span class="rotator" id="rotator">Full-stack software engineer</span> · New Jersey area</p>
     <h1>Muzaffarhusain Turak</h1>
     <p class="role">Application Developer <span class="at">at ADP</span></p>
-    <p class="lede">I build <strong>data-intensive internal platforms</strong> that sales teams run their day on —
-      React and TypeScript interfaces, Node.js/Express APIs, PostgreSQL, Salesforce CRM integration, and GraphQL —
-      and I pioneer <strong>applied AI / LLM agent tooling</strong> that lets engineering teams do multi-step work safely.
-      4+ years of experience, owning features end-to-end: from sitting with business users to shipping, testing, and migrating production systems.</p>
+    <p class="lede">I build <strong>data-intensive internal platforms</strong> sales teams run their day on — React/TypeScript,
+      Node.js, PostgreSQL, Salesforce, GraphQL — and pioneer <strong>applied AI agent tooling</strong>. 4+ years, owning features end-to-end.</p>
     <div class="cta">
       <a class="btn primary" href="#work">View selected work</a>
       <a class="btn" href="https://www.linkedin.com/in/muzaffarhusain/" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -281,39 +321,36 @@ footer a:hover{color:var(--accent-ink)}
     </div>
     <p class="copy-note" id="heroCopyNote" role="status" aria-live="polite"></p>
     <div class="stats" aria-label="Highlights">
-      <div class="stat"><b>4+</b><span>years building production software</span></div>
-      <div class="stat"><b class="stat-wide">6,000 → ~15,000</b><span>salespeople onboarded to the platform I build on, rollout continuing</span></div>
-      <div class="stat"><b>12+</b><span>sales audience segments onboarded to the buying-signal engine</span></div>
-      <div class="stat"><b>~35</b><span>production database migrations shipped in architecture cleanup</span></div>
+      <div class="stat"><b data-count="4" data-suffix="+">4+</b><span>years building production software</span></div>
+      <div class="stat"><b class="stat-wide" data-count-range="6000,15000">6,000 → ~15,000</b><span>salespeople onboarded to the platform I build on, rollout continuing</span></div>
+      <div class="stat"><b data-count="12" data-suffix="+">12+</b><span>sales audience segments onboarded to the buying-signal engine</span></div>
+      <div class="stat"><b data-count="35" data-prefix="~">~35</b><span>production database migrations shipped in architecture cleanup</span></div>
     </div>
   </div>
 
   <!-- ABOUT -->
   <section id="about">
     <div class="sec-head"><span class="sec-num">01</span><h2>How I work</h2></div>
-    <p class="sec-sub">My work sits where engineering meets the business: internal platforms whose users are salespeople,
-      not other engineers. That shapes how I build — close to the workflow, honest about data, and careful with anything that touches production.</p>
+    <p class="sec-sub">Engineering where it meets the business: platforms whose users are salespeople, not engineers — so I build close to the workflow and carefully around production.</p>
     <div class="principles">
       <div class="principle"><span class="tag">Ownership</span>
         <h3>End-to-end, not ticket-to-ticket</h3>
-        <p>I own features across the whole stack — data source, API, interface, tests, rollout. On THE ZONE I own Leads end-to-end: the panel, the grid, the notifications, and the migration to a new data source behind a feature flag.</p></div>
+        <p>Whole stack, one owner: data source, API, interface, tests, rollout. On THE ZONE that's Leads — panel, grid, notifications, and its feature-flagged data-source migration.</p></div>
       <div class="principle"><span class="tag">Embedded with users</span>
         <h3>Build with the people who use it</h3>
-        <p>Internal tools fail when they model the org chart instead of the workday. I embed with business users, learn how a salesperson actually triages leads or plans a territory, and let that workflow drive filtering, views, and defaults.</p></div>
+        <p>Internal tools fail when they model the org chart instead of the workday. I embed with users and let their real workflow drive filtering, views, and defaults.</p></div>
       <div class="principle"><span class="tag">Data-intensive UI</span>
         <h3>Interfaces that respect the data</h3>
-        <p>Most of my frontend work is dense, decision-heavy surfaces — AG Grid tables, GraphQL summaries, signal feeds, maps. The craft is in smart filtering, system-generated views, and making thousands of rows feel instant and legible.</p></div>
+        <p>Dense, decision-heavy surfaces — AG Grid tables, signal feeds, maps. The craft: smart filtering and views that make thousands of rows feel instant.</p></div>
       <div class="principle"><span class="tag">Applied AI</span>
         <h3>Agents with guardrails</h3>
-        <p>I pioneered repo agent skills so LLM agents can run SQL, SOQL/GraphQL queries, and release tooling as multi-step engineering work — with the constraints and documentation that keep that work safe and reviewable.</p></div>
+        <p>I pioneered repo agent skills for SQL, SOQL/GraphQL, and release tooling — multi-step engineering work, with guardrails and docs that keep it reviewable.</p></div>
     </div>
   </section>
   <!-- SELECTED WORK -->
   <section id="work">
     <div class="sec-head"><span class="sec-num">02</span><h2>Selected work</h2></div>
-    <p class="sec-sub">Case studies from THE ZONE, ADP's internal sales platform, and the systems around it.
-      Each one opens with the short version; expand for the problem, my role, key decisions, and what it demonstrates.
-      Details are described at the level of problems and decisions — no proprietary screenshots or code.</p>
+    <p class="sec-sub">Case studies from THE ZONE, ADP's internal sales platform. Short version up front — expand any card for problem, role, and decisions. No proprietary screenshots or code.</p>
     <div class="work-tools">
       <button type="button" id="expandAll">Expand all case studies</button>
       <button type="button" id="collapseAll">Collapse all</button>
@@ -325,7 +362,7 @@ footer a:hover{color:var(--accent-ink)}
       <p class="summary">The leads experience salespeople start their day in — panel, grid, activity, and notifications —
         <strong>owned end-to-end</strong> as the platform scaled from pilot to 6,000 onboarded salespeople, with rollout continuing toward ~15,000.</p>
       <ul class="stack"><li>React</li><li>TypeScript</li><li>AG Grid</li><li>GraphQL</li><li>Node.js</li><li>Redshift</li><li>Feature flags</li><li>Jest</li></ul>
-      <details class="deep" open><summary>The full story</summary>
+      <details class="deep"><summary>The full story</summary>
         <div class="deep-grid">
           <div><h4>Problem</h4><p>A salesperson's lead queue is where revenue work starts, but leads arrive from many sources with uneven quality. Reps needed one place to see what is new, what is worth working, what happened last, and to act — reject, convert, or follow up — without leaving the platform or losing the thread in email.</p></div>
           <div><h4>My role</h4><p>Owner of Leads end-to-end: the leads panel, the AG Grid surface, the GraphQL summary, the activity panel, and the dashboard tile — plus the workflows and notifications around them, and the data-source migration underneath.</p></div>
@@ -464,7 +501,7 @@ footer a:hover{color:var(--accent-ink)}
   <!-- EXPERIENCE -->
   <section id="experience">
     <div class="sec-head"><span class="sec-num">03</span><h2>Experience</h2></div>
-    <p class="sec-sub">Four-plus years across enterprise internal platforms and test automation, from an ADP internship to owning core surfaces of a sales platform used by thousands.</p>
+    <p class="sec-sub">From ADP intern to owning core surfaces of a sales platform used by thousands.</p>
 
     <div class="job">
       <div class="when">Aug 2025 — Present</div>
@@ -472,13 +509,13 @@ footer a:hover{color:var(--accent-ink)}
         <h3>Application Developer</h3>
         <p style="margin:2px 0 0"><span class="org">ADP</span> <span class="place">· Roseland, NJ</span></p>
         <ul>
-          <li><strong>Own Leads end-to-end</strong> on THE ZONE, ADP's internal sales platform: leads panel, AG Grid, GraphQL summary, activity panel, dashboard tile, rejection / create-opportunity / add-to-cadence flows, conversion and owner filters, daily and weekly notifications.</li>
-          <li>Rolled out a <strong>new Redshift-backed data source</strong> behind a feature flag as the platform scaled from pilot to 6,000 onboarded salespeople, continuing toward ~15,000.</li>
-          <li>Built the <strong>trigger &amp; buying-signal engine</strong> — intent, partner-channel, renewal, and workforce/HR signals — and onboarded 12+ sales audience segments with smart filtering, system-generated views, and cross-sell/upsell recommendation columns.</li>
-          <li><strong>Pioneered AI agent skills</strong> in the repo for SQL execution, SOQL/GraphQL queries, and release tooling; wrote implementation docs for Maps and the Leads grid; extensive Jest coverage.</li>
-          <li>Built <strong>Maps v2 territory planning</strong> on Apple MapKit JS: multi-account route generation, backend geocoding with token caching, zip/account search.</li>
-          <li>Shipped <strong>intelligence integrations</strong> (Gong conversation insights, tax-data insights, third-party feeds) and Salesforce activity-logging integrations.</li>
-          <li>Led <strong>architecture cleanup</strong>: config-driven list logic replacing hardcoded values, retired legacy v1 endpoints and feature flags, ~35 production DB migrations.</li>
+          <li><strong>Own Leads end-to-end</strong> on THE ZONE: panel, AG Grid, GraphQL summary, activity, dashboard tile, reject / convert / cadence flows, filters, notifications.</li>
+          <li>Rolled out a <strong>Redshift-backed data source</strong> behind a feature flag as the platform scaled pilot → 6,000 onboarded, continuing toward ~15,000.</li>
+          <li>Built the <strong>trigger &amp; buying-signal engine</strong> (intent, partner, renewal, workforce/HR) and onboarded 12+ audience segments with smart filtering and recommendation columns.</li>
+          <li><strong>Pioneered AI agent skills</strong> for SQL, SOQL/GraphQL, and release tooling; implementation docs for Maps and Leads; extensive Jest coverage.</li>
+          <li>Built <strong>Maps v2</strong> on Apple MapKit JS: multi-account routes, backend geocoding with token caching, zip/account search.</li>
+          <li>Shipped <strong>intelligence integrations</strong> (Gong, tax data, third-party feeds) and Salesforce activity logging.</li>
+          <li>Led <strong>architecture cleanup</strong>: config over hardcoding, retired v1 endpoints and stale flags, ~35 production DB migrations.</li>
         </ul>
       </div>
     </div>
@@ -489,10 +526,9 @@ footer a:hover{color:var(--accent-ink)}
         <h3>Associate Application Developer</h3>
         <p style="margin:2px 0 0"><span class="org">ADP</span> <span class="place">· Roseland, NJ</span></p>
         <ul>
-          <li>Full-stack feature development on internal sales tooling with <strong>React, TypeScript, Node.js/Express, and PostgreSQL</strong>, including GraphQL APIs and Salesforce CRM integration.</li>
-          <li>Built data-intensive interfaces and reusable components; wrote automated tests with <strong>Jest and React Testing Library</strong>.</li>
-          <li>Grew from feature work into end-to-end ownership of the Leads area and the buying-signal engine, embedding with business users to shape filtering, views, and workflows.</li>
-          <li>Worked in Agile/Scrum delivery with Git-based workflows across frontend, API, and database layers.</li>
+          <li>Full-stack internal sales tooling: <strong>React, TypeScript, Node.js/Express, PostgreSQL</strong>, GraphQL, Salesforce CRM.</li>
+          <li>Data-intensive interfaces, reusable components, tests with <strong>Jest + React Testing Library</strong>.</li>
+          <li>Grew into end-to-end ownership of Leads and the buying-signal engine, embedded with business users.</li>
         </ul>
       </div>
     </div>
@@ -502,10 +538,7 @@ footer a:hover{color:var(--accent-ink)}
       <div>
         <h3>Application Development Intern</h3>
         <p style="margin:2px 0 0"><span class="org">ADP</span></p>
-        <ul>
-          <li>Built a <strong>developer metrics tracking app in React</strong>, giving the team visibility into its own engineering activity.</li>
-          <li>Worked with <strong>webhooks and server requests</strong> to collect and surface metrics data.</li>
-        </ul>
+        <ul><li>Built a <strong>React developer-metrics app</strong> (webhooks + server requests) for team engineering visibility.</li></ul>
       </div>
     </div>
 
@@ -515,7 +548,7 @@ footer a:hover{color:var(--accent-ink)}
         <h3>Programmer Analyst Trainee</h3>
         <p style="margin:2px 0 0"><span class="org">Cognizant</span> <span class="place">· Pune, India</span></p>
         <ul>
-          <li>Built <strong>Selenium WebDriver</strong> test automation that <strong>cut manual testing time by 80%</strong> — an early lesson in how much leverage good tooling creates, and the start of a career-long testing habit.</li>
+          <li><strong>Selenium WebDriver</strong> automation that <strong>cut manual testing time by 80%</strong>.</li>
         </ul>
       </div>
     </div>
@@ -524,67 +557,58 @@ footer a:hover{color:var(--accent-ink)}
   <!-- SKILLS -->
   <section id="skills">
     <div class="sec-head"><span class="sec-num">04</span><h2>Skills, grouped by proof</h2></div>
-    <p class="sec-sub">Not a logo wall — each group names where the skill was actually applied in production work.</p>
+    <p class="sec-sub">Not a logo wall — each group names where it shipped in production.</p>
     <div class="skill-rows">
       <div class="skill-row"><h3>Languages</h3><div>
-        <div class="items">TypeScript · JavaScript · Python · Java · SQL</div>
-        <p class="proof">TypeScript across the THE ZONE frontend and APIs; SQL in production data work and agent skills; Python and Java from earlier development and automation work.</p></div></div>
+        <div class="items">TypeScript · JavaScript · Python · SQL</div>
+        <p class="proof">TypeScript across THE ZONE frontend + APIs; SQL in production data work and agent skills.</p></div></div>
       <div class="skill-row"><h3>Frontend</h3><div>
-        <div class="items">React (Hooks, Context) · AG Grid · HTML5 · CSS3 · Reusable component libraries</div>
-        <p class="proof">Leads panel and grid, signal views, dashboard tiles, and Maps v2 — dense, data-heavy surfaces used daily by thousands of salespeople.</p></div></div>
+        <div class="items">React · AG Grid · Component libraries</div>
+        <p class="proof">Leads grid, signal views, Maps v2 — dense surfaces used daily by thousands of reps.</p></div></div>
       <div class="skill-row"><h3>Backend &amp; data</h3><div>
-        <div class="items">Node.js · Express · TypeORM · REST APIs · GraphQL · SOQL · PostgreSQL · Redshift · MongoDB</div>
-        <p class="proof">APIs behind leads and signals, GraphQL summaries, a Redshift-backed data source behind a feature flag, ~35 production migrations, Salesforce queries via SOQL.</p></div></div>
+        <div class="items">Node.js · Express · GraphQL · PostgreSQL · Redshift · SOQL</div>
+        <p class="proof">Leads/signals APIs, feature-flagged Redshift source, ~35 production migrations.</p></div></div>
       <div class="skill-row"><h3>Applied AI</h3><div>
-        <div class="items">LLM workflows (Claude, OpenAI) · RAG · Agent workflows · AI agent tooling</div>
-        <p class="proof">Pioneered repo agent skills for SQL, SOQL/GraphQL, and release tooling; personal AI Resume Parser built on Claude/OpenAI models; IIM Mumbai certification in Generative AI for Business Decision-Making (2025).</p></div></div>
+        <div class="items">LLM workflows · Agent tooling · RAG</div>
+        <p class="proof">Pioneered repo agent skills (SQL, SOQL/GraphQL, releases); IIM Mumbai GenAI certification, 2025.</p></div></div>
       <div class="skill-row"><h3>Tools, testing &amp; platforms</h3><div>
-        <div class="items">Jest · React Testing Library · Selenium WebDriver · Git · Agile/Scrum · Salesforce CRM · Apple MapKit JS · AWS</div>
-        <p class="proof">Extensive Jest coverage on owned features; Selenium automation that cut manual testing 80% at Cognizant; Salesforce integration and activity logging; MapKit JS territory maps.</p></div></div>
+        <div class="items">Jest · React Testing Library · Git · Salesforce CRM · Apple MapKit JS</div>
+        <p class="proof">Extensive Jest coverage on owned features; Salesforce activity logging; MapKit territory maps.</p></div></div>
     </div>
   </section>
 
   <!-- PROJECTS -->
   <section id="projects">
     <div class="sec-head"><span class="sec-num">05</span><h2>Projects</h2></div>
-    <p class="sec-sub">Personal work where I explore applied AI outside the day job.</p>
+    <p class="sec-sub">Applied AI, explored outside the day job.</p>
     <article class="card">
       <p class="where">Personal project · Applied AI</p>
       <h3>AI Resume Parser</h3>
-      <p>Takes a resume and a target job description, then uses Claude/OpenAI models to parse the resume into structured
-        information and tailor it toward the role — aligning emphasis and language with what the job actually asks for,
-        instead of sending the same document everywhere.</p>
+      <p>Resume + job description in, tailored resume out — Claude/OpenAI models parse the resume into structured facts,
+        then align emphasis and language with what the role actually asks for.</p>
       <ul>
-        <li><strong>LLM workflows:</strong> multi-step prompting that separates parsing (extracting structured facts) from tailoring (rewriting against the job description), so each step can be checked on its own.</li>
-        <li><strong>Prompt design:</strong> instructions that keep tailoring grounded in the candidate's real experience — reordering and emphasizing, never inventing.</li>
-        <li><strong>API integration:</strong> Claude and OpenAI model APIs wired into a single flow from resume + job description in, tailored output out.</li>
+        <li><strong>LLM workflows:</strong> parsing and tailoring as separate, checkable steps.</li>
+        <li><strong>Prompt design:</strong> grounded in real experience — reorder and emphasize, never invent.</li>
       </ul>
       <ul class="stack"><li>Claude API</li><li>OpenAI API</li><li>Prompt design</li><li>LLM workflows</li></ul>
     </article>
 
-    <div style="height:18px"></div>
-    <div class="empty">
-      <h3>Open source &amp; writing</h3>
-      <p>This space is reserved for open-source contributions and technical writing as they land — topics I expect to write about
-        include designing internal tools with business users, giving LLM agents safe engineering skills, and config-over-hardcoding
-        in production platforms. Nothing claimed here yet; it will fill in as work merges and posts publish.</p>
-    </div>
   </section>
 
   <!-- EDUCATION -->
   <section id="education">
     <div class="sec-head"><span class="sec-num">06</span><h2>Education &amp; certification</h2></div>
-    <p class="sec-sub">Computer science foundations in India and the US, plus recent formal study of generative AI for business.</p>
+    <p class="sec-sub">CS foundations in India and the US, plus formal GenAI study.</p>
     <div class="edu">
       <div class="card"><h3>Stevens Institute of Technology</h3>
         <p class="deg">M.S. Computer Science</p><p class="meta">2023 · GPA 3.6</p>
-        <p>Graduate study in computer science, completed while interning at ADP — the internship that led to my full-time role.</p></div>
+        <p>Completed while interning at ADP — the internship that led to my full-time role.</p></div>
       <div class="card"><h3>Anjuman College of Engineering and Technology</h3>
         <p class="deg">B.E. Computer Science</p><p class="meta">Nagpur, India · 2020 · GPA 3.7</p>
-        <p>Undergraduate engineering degree in computer science.</p></div>
+        </div>
       <div class="card"><h3>IIM Mumbai</h3>
         <p class="deg">Certification — Generative AI for Business Decision-Making</p><p class="meta">2025</p>
-        <p>Formal study of applying generative AI to business decisions, complementing hands-on LLM agent tooling work.</p></div>
+        <p>Generative AI for business decisions, alongside hands-on agent tooling.</p></div>
     </div>
   </section>
 
@@ -592,8 +616,7 @@ footer a:hover{color:var(--accent-ink)}
   <section id="contact">
     <div class="contact">
       <h2>Let's talk</h2>
-      <p>I'm always glad to talk about internal platforms, data-intensive interfaces, Salesforce and CRM integration,
-        or putting LLM agents to real engineering work. The fastest way to reach me is email or LinkedIn.</p>
+      <p>Internal platforms, data-intensive interfaces, CRM integration, or LLM agents doing real engineering work — email or LinkedIn is fastest.</p>
       <div class="cta" style="margin-bottom:0">
         <a class="btn primary" href="mailto:tmuzu98@gmail.com">tmuzu98@gmail.com</a>
         <button class="btn copy-email" type="button">Copy email</button>
@@ -609,6 +632,11 @@ footer a:hover{color:var(--accent-ink)}
     <span><a href="#top">Back to top ↑</a></span>
   </footer>
 </main>
+<div class="mobile-cta" id="mobileCta" aria-label="Quick contact">
+  <a class="primary" href="mailto:tmuzu98@gmail.com">Email me</a>
+  <a href="https://www.linkedin.com/in/muzaffarhusain/" target="_blank" rel="noopener">LinkedIn ↗</a>
+  <button type="button" class="copy-email">Copy email</button>
+</div>
 
 <script>
 (function(){
@@ -665,8 +693,13 @@ footer a:hover{color:var(--accent-ink)}
         if(en.isIntersecting){ en.target.classList.add('in'); revealer.unobserve(en.target); }
       });
     }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
+    var groupCounts = {};
     Array.prototype.forEach.call(revealEls, function(el){
-      el.classList.add('reveal'); revealer.observe(el);
+      el.classList.add('reveal');
+      var key = el.parentElement ? el.parentElement.className : '';
+      groupCounts[key] = (groupCounts[key] || 0) + 1;
+      el.style.transitionDelay = Math.min((groupCounts[key] - 1) % 4, 3) * 70 + 'ms';
+      revealer.observe(el);
     });
   }
 
@@ -689,6 +722,135 @@ footer a:hover{color:var(--accent-ink)}
       if(el) spy.observe(el);
     });
 
+  }
+
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // Scroll progress bar + mobile CTA reveal
+  var bar = document.getElementById('progress');
+  var mobileCta = document.getElementById('mobileCta');
+  var ticking = false;
+  function onScroll(){
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var y = window.scrollY || 0;
+    if(bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(y / max, 1) : 0) + ')';
+    if(mobileCta){
+      var contact = document.getElementById('contact');
+      var nearContact = contact && contact.getBoundingClientRect().top < window.innerHeight * 0.85;
+      mobileCta.classList.toggle('show', y > 520 && !nearContact);
+    }
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if(!ticking){ ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
+
+  // Rotating hero eyebrow
+  var rot = document.getElementById('rotator');
+  if(rot && !reduced){
+    var words = ['Full-stack software engineer','Internal platforms, end-to-end','Applied AI agent tooling','Data-intensive interfaces'];
+    var wi = 0;
+    setInterval(function(){
+      rot.classList.add('swap');
+      setTimeout(function(){
+        wi = (wi + 1) % words.length;
+        rot.textContent = words[wi];
+        rot.classList.remove('swap');
+      }, 330);
+    }, 3200);
+  }
+
+  // Count-up hero stats
+  function fmt(n){ return n.toLocaleString('en-US'); }
+  function countUp(el){
+    var range = el.getAttribute('data-count-range');
+    var dur = 1400, start = null;
+    function frame(t){
+      if(!start) start = t;
+      var k = Math.min((t - start) / dur, 1);
+      var e = 1 - Math.pow(1 - k, 3);
+      if(range){
+        var parts = range.split(',');
+        el.textContent = fmt(Math.round(parts[0] * e)) + ' \u2192 ~' + fmt(Math.round(parts[1] * e));
+      } else {
+        el.textContent = (el.getAttribute('data-prefix') || '') +
+          fmt(Math.round(parseInt(el.getAttribute('data-count'), 10) * e)) +
+          (el.getAttribute('data-suffix') || '');
+      }
+      if(k < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  var counters = document.querySelectorAll('[data-count],[data-count-range]');
+  if(!reduced && 'IntersectionObserver' in window){
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ countUp(en.target); cio.unobserve(en.target); }
+      });
+    }, { threshold: 0.4 });
+    Array.prototype.forEach.call(counters, function(el){ cio.observe(el); });
+  }
+
+  // Card spotlight + subtle tilt (desktop pointer only)
+  if(finePointer && !reduced){
+    Array.prototype.forEach.call(
+      document.querySelectorAll('.stat,.principle,.case,.skill-row,.card'),
+      function(card){
+        card.addEventListener('pointermove', function(ev){
+          var r = card.getBoundingClientRect();
+          var x = ev.clientX - r.left, y = ev.clientY - r.top;
+          card.style.setProperty('--mx', x + 'px');
+          card.style.setProperty('--my', y + 'px');
+          var rx = ((y / r.height) - 0.5) * -2.4;
+          var ry = ((x / r.width) - 0.5) * 2.4;
+          card.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-3px)';
+        });
+        card.addEventListener('pointerleave', function(){ card.style.transform = ''; });
+      });
+    // Magnetic primary buttons
+    Array.prototype.forEach.call(document.querySelectorAll('.btn.primary'), function(b){
+      b.addEventListener('pointermove', function(ev){
+        var r = b.getBoundingClientRect();
+        var dx = (ev.clientX - r.left - r.width / 2) * 0.14;
+        var dy = (ev.clientY - r.top - r.height / 2) * 0.22;
+        b.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)';
+      });
+      b.addEventListener('pointerleave', function(){ b.style.transform = ''; });
+    });
+  }
+
+  // Smooth accordion for case-study details
+  if(!reduced && document.body.animate){
+    details.forEach(function(d){
+      var summary = d.querySelector('summary');
+      if(!summary) return;
+      summary.addEventListener('click', function(ev){
+        ev.preventDefault();
+        if(d.dataset.animating) return;
+        var grid = d.querySelector('.deep-grid');
+        var demo = d.querySelector('.demonstrates');
+        var parts = [grid, demo].filter(Boolean);
+        if(!d.open){
+          d.open = true;
+          parts.forEach(function(el){
+            el.animate(
+              [{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }],
+              { duration: 380, easing: 'cubic-bezier(.22,1,.36,1)' });
+          });
+        } else {
+          d.dataset.animating = '1';
+          var anims = parts.map(function(el){
+            return el.animate(
+              [{ opacity: 1 }, { opacity: 0, transform: 'translateY(-6px)' }],
+              { duration: 220, easing: 'ease-in' });
+          });
+          Promise.all(anims.map(function(a){ return a.finished.catch(function(){}); }))
+            .then(function(){ d.open = false; delete d.dataset.animating; });
+        }
+      });
+    });
   }
 })();
 </script>
